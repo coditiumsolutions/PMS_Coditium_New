@@ -16,7 +16,7 @@ jobs:
 
     env:
       PUBLISH_PATH: ${{ github.workspace }}\publish
-      LIVE_PATH: C:\Live\PMS_Live
+      LIVE_PATH: C:\Live\live_pmscoditium
       BACKUP_ROOT: C:\Deploy
       APP_POOL_NAME: pms
       SITE_URL: https://pms.coditium.com/
