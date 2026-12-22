@@ -7,6 +7,35 @@
 <div class="pms-topbar-stack pms-topbar-stack--dual-row@(showModules ? " pms-topbar-stack--with-modules" : "")">
     <header class="pms-topbar" role="banner">
         <div class="pms-topbar-row pms-topbar-row--modules">
+            <a class="pms-topbar-home" asp-controller="Home" asp-action="Coditium" title="Home" aria-label="Home">
+                <img src="~/images/home-icon-orange.png" asp-append-version="true" alt="" />
+            </a>
+            <span class="pms-topbar-brand">PROPERTY MANAGEMENT SYSTEM</span>
+            <div class="pms-topbar-modules-spacer" aria-hidden="true"></div>
+            <div class="dropdown pms-topbar-user">
+                <button class="pms-topbar-link pms-topbar-user-btn dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                        aria-label="Account menu">
+                    <i class="bi bi-person-circle" aria-hidden="true"></i>
+                    <span>@Model.UserDisplayName</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end pms-topbar-user-menu">
+                    <li>
+                        <a class="dropdown-item" asp-controller="Account" asp-action="Logout">
+                            <i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Logout
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" asp-controller="Account" asp-action="ChangePassword">
+                            <i class="bi bi-key me-2" aria-hidden="true"></i>Change Password
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="pms-topbar-row pms-topbar-row--account">
             @if (showModules)
             {
                 <nav class="pms-topbar-modules" aria-label="Main modules">
@@ -63,16 +92,6 @@
                     </a>
                 </nav>
             }
-            else
-            {
-                <div class="pms-topbar-modules-spacer" aria-hidden="true"></div>
-            }
-            <a class="pms-topbar-link pms-topbar-logout" asp-controller="Account" asp-action="Logout">
-                <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
-                <span>Logout</span>
-            </a>
-        </div>
-        <div class="pms-topbar-row pms-topbar-row--account">
             <nav class="pms-topbar-nav" aria-label="Account">
                 <span class="pms-topbar-item">
                     <i class="bi bi-person-circle" aria-hidden="true"></i>

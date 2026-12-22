@@ -1,7 +1,7 @@
-# Version: 1.6 | UpdatedAt: 21/10/2026
+# Version: 1.7 | UpdatedAt: 02/11/2026
 -- Live schema snapshot (auto-refreshed from current SQL Server)
--- Generated from database: DBPMSCoditium (copied from DBZaura)
--- Updated: 2026-10-21
+-- Generated from database: DBPMSCoditium
+-- Updated: 2026-11-02
 --
 -- Format:
 -- TABLE <TableName>
@@ -86,6 +86,49 @@ TABLE Rental
 TABLE RentalPayments
 TABLE Tickets
 TABLE Transfer
+  TransferID nvarchar(50) NOT NULL (PK)
+  CustomerID char(10) NOT NULL FK -> Customers
+  WorkFlowStatus nvarchar(100) NULL
+  TransferWorkflow nvarchar(max) NULL (append-only workflow audit log)
+  CreatedAt datetime2 NOT NULL
+  SellerName nvarchar(200) NULL
+  SellerFatherName nvarchar(200) NULL
+  SellerCNIC nvarchar(200) NULL
+  SellerContact nvarchar(200) NULL
+  SellerAddress nvarchar(200) NULL
+  BuyerName nvarchar(200) NULL
+  BuyerFatherName nvarchar(200) NULL
+  BuyerCNIC nvarchar(200) NULL
+  BuyerPassportNo nvarchar(200) NULL
+  BuyerDOB date NULL
+  BuyerGender nvarchar(20) NULL
+  BuyerNationality nvarchar(100) NULL
+  BuyerEmail nvarchar(150) NULL
+  BuyerPhone nvarchar(50) NULL
+  BuyerMobile nvarchar(50) NULL
+  BuyerMobile2 nvarchar(50) NULL
+  BuyerContact nvarchar(200) NULL
+  BuyerAddress nvarchar(200) NULL
+  BuyerMailingAddress nvarchar(255) NULL
+  BuyerPermanentAddress nvarchar(255) NULL
+  BuyerCity nvarchar(200) NULL
+  BuyerCountry nvarchar(200) NULL
+  BuyerAttachments nvarchar(max) NULL
+  SellerAttachments nvarchar(max) NULL
+  BuyerBiometric nvarchar(max) NULL
+  SellerBiometric nvarchar(max) NULL
+  TransferFeeDue float NULL
+  TransferFeePaid float NULL
+  PaymentDate date NULL
+  PaymentMode nvarchar(200) NULL
+  PaymentMethod nvarchar(200) NULL
+  PaymentChallanNo nvarchar(200) NULL
+  BankName nvarchar(200) NULL
+  PaymentDetails nvarchar(max) NULL
+  Details nvarchar(max) NULL
+  CROComments nvarchar(max) NULL
+  AccountsComments nvarchar(max) NULL
+  TransferComments nvarchar(max) NULL
 TABLE TransferFee
 TABLE TransferJointOwners
 TABLE Transfers
@@ -113,7 +156,12 @@ TABLE WhVendorPaymentAllocation
 TABLE WhWarehouse
 
 -- AMS / accounting tables are under schema **acc** (see Scripts/AMS_Create_acc_schema.sql).
--- They are not listed in this dbo-focused snapshot; refresh acc.* separately on zkbeclipse.pk if diagnosing AMS errors.
+-- They are not listed in this dbo-focused snapshot; refresh acc.* separately if diagnosing AMS errors.
+-- Live acc.* tables present on DBPMSCoditium: AccountCategory, AccountHead, AccountingAuditLog,
+-- AccountingPeriod, APBill, APBillLine, APPayment, APPaymentAllocation, ARInvoice, ARReceipt,
+-- ARReceiptAllocation, BankAccount, BankReconciliation, BankReconciliationLine, Budget, BudgetLine,
+-- ChequeBook, ChequeRegister, CostCenter, DealerCommissionVoucher, FiscalYear, OpeningBalance,
+-- RefundVoucher, TaxTransaction, TaxType, Vendor, Voucher, VoucherLine, VoucherType, WHTCertificate.
 --
 -- Important recent additions in live DB:
 -- 1) Payments
@@ -129,3 +177,5 @@ TABLE WhWarehouse
 -- 9) ActivityLog.RefID nvarchar(100) on live DBs (legacy char(10) truncates Possession POS-* IDs) — same Possession script batch 5
 -- 10) Warehouse/inventory module (dbo.Wh*): items, categories, warehouses, purchase requests/orders,
 --     goods receipts, stock issues, stock balances/movements, and vendor payments with allocations.
+-- 11) Transfer.TransferWorkflow nvarchar(max) — append-only workflow status history with officer + datetime
+--     — see Scripts/Sql/20261102_Transfer_Add_TransferWorkflow.sql

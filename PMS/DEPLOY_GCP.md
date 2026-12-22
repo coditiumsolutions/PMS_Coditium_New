@@ -38,7 +38,7 @@ Optional secrets (defaults match this VM):
 | `SSH_REMOTE_PATH` | `/var/www/pms` |
 | `SSH_SERVICE_NAME` | `pms` |
 | `SSH_DOMAIN_NAME` | `zaura.coditium.com` |
-| `GCP_DB_CONNECTION` | `Server=127.0.0.1;Database=DBZaura;...` (local SQL on the VM) |
+| `GCP_DB_CONNECTION` | `Server=127.0.0.1;Database=DBPMSCoditium;...` (local SQL on the VM) |
 
 The private key is never stored in the repo.
 

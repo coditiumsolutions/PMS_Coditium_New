@@ -1,3 +1,15 @@
+@{
+    var isWorkspacePage = string.Equals(ViewContext.RouteData.Values["Controller"]?.ToString(), "Home", StringComparison.OrdinalIgnoreCase)
+        && string.Equals(ViewContext.RouteData.Values["Action"]?.ToString(), "Workspace", StringComparison.OrdinalIgnoreCase);
+}
+
+@if (isWorkspacePage)
+{
+    <li class="nav-item sidebar-group-heading" aria-hidden="false">
+        <span class="sidebar-group-heading-label">Workspace</span>
+    </li>
+}
+
 <li class="nav-item sidebar-subsection-block"
     data-sidebar-section="coditium-pms"
     data-section-has-active="false">

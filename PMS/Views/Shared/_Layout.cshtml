@@ -253,7 +253,7 @@
             padding: 7px 10px;
             margin: 2px 0;
             border-radius: 8px;
-            font-size: 12px;
+            font-size: calc(12px + 1pt);
             transform: none !important;
         }
 
@@ -326,9 +326,9 @@
         .sidebar .nav-item h6 {
             font-size: 0.88rem;
             font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.78);
+            letter-spacing: 0.02em;
+            text-transform: none;
+            color: #ffffff;
             margin-bottom: 0.25rem;
         }
 
@@ -355,22 +355,22 @@
             width: 100%;
             margin: 0;
             padding: 0.2rem 15px 0.35rem;
-            font-size: 0.88rem;
+            font-size: calc(0.88rem + 1pt);
             font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            text-transform: none;
             line-height: 1.2;
             box-sizing: border-box;
             background: none;
             border: none;
             box-shadow: none;
-            color: rgba(255, 255, 255, 0.78);
+            color: #ffffff;
         }
 
         .sidebar-section-label--general .sidebar-section-title,
         .sidebar-section-label--module .sidebar-section-title {
             background: none;
-            color: rgba(255, 255, 255, 0.78);
+            color: #ffffff;
             border: none;
             box-shadow: none;
         }
@@ -397,7 +397,7 @@
         .sidebar .nav-item.sidebar-module-item .nav-link {
             padding: 0.35rem 18px;
             margin: 0.2rem 0;
-            font-size: 13px;
+            font-size: calc(13px + 1pt);
             font-weight: 400;
             border-radius: 6px;
             background: transparent !important;
@@ -405,21 +405,23 @@
             border-left: none !important;
             transform: none !important;
             text-decoration: none !important;
-            color: rgba(255, 255, 255, 0.88);
+            color: #ffffff;
         }
 
-        .sidebar .nav-item.sidebar-module-item .nav-link:hover {
-            background: rgba(255, 255, 255, 0.12) !important;
-            color: #fff;
+        .sidebar .nav-item.sidebar-module-item .nav-link:hover,
+        .sidebar .nav-item.sidebar-module-item .nav-link:focus,
+        .sidebar .nav-item.sidebar-module-item .nav-link:active {
+            background: none !important;
+            color: #ffffff;
             text-decoration: none !important;
             transform: none !important;
         }
 
         .sidebar .nav-item.sidebar-module-item .nav-link.active {
-            background: rgba(201, 162, 39, 0.28) !important;
+            background: none !important;
             box-shadow: none !important;
             border-left: none !important;
-            color: #fff;
+            color: #ffffff;
             font-weight: 400;
             text-decoration: none !important;
         }
@@ -432,8 +434,10 @@
         }
 
         .sidebar .nav-item.sidebar-module-item .nav-link:hover i,
+        .sidebar .nav-item.sidebar-module-item .nav-link:focus i,
+        .sidebar .nav-item.sidebar-module-item .nav-link:active i,
         .sidebar .nav-item.sidebar-module-item .nav-link.active i {
-            color: #e5c76b;
+            color: #c9a227;
         }
 
         .sidebar .sidebar-submenu .nav-link {
@@ -464,11 +468,11 @@
         .sidebar .sidebar-group-heading-label {
             display: block;
             font-family: var(--pms-font, 'Inter', system-ui, sans-serif);
-            font-size: 1.05rem;
+            font-size: calc(1.05rem + 1pt);
             font-weight: 700;
-            letter-spacing: 0.06em;
-            color: #2563eb;
-            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            color: #ffffff;
+            text-transform: none;
         }
 
         .sidebar .sidebar-subsection-title {
@@ -513,9 +517,9 @@
             background: transparent;
             border-radius: 0;
             padding: 0.45rem 12px 0.45rem 4px;
-            font-size: 0.82rem;
+            font-size: calc(0.82rem + 1pt);
             font-weight: 700;
-            color: #c9a227 !important;
+            color: #0096FF !important;
         }
 
         .sidebar .sidebar-subsection-chevron {
@@ -559,8 +563,11 @@
             color: #e5c76b;
         }
 
-        .sidebar a.sidebar-main-link {
-            text-decoration: none;
+        .sidebar a.sidebar-main-link,
+        .sidebar a.sidebar-main-link:hover,
+        .sidebar a.sidebar-main-link:focus,
+        .sidebar a.sidebar-main-link:active {
+            text-decoration: none !important;
             color: inherit;
         }
 
@@ -570,12 +577,14 @@
         }
 
         .sidebar a.sidebar-main-link .sidebar-subsection-title {
-            color: #c9a227;
+            color: #0096FF;
         }
 
         .sidebar a.sidebar-main-link:hover .sidebar-subsection-title,
+        .sidebar a.sidebar-main-link:focus .sidebar-subsection-title,
+        .sidebar a.sidebar-main-link:active .sidebar-subsection-title,
         .sidebar a.sidebar-main-link.active .sidebar-subsection-title {
-            color: #e5c76b;
+            color: #0096FF;
         }
 
         .sidebar a.sidebar-main-link > .fas,
@@ -591,10 +600,12 @@
         .sidebar a.sidebar-main-link:hover > .fas,
         .sidebar a.sidebar-main-link:hover > .far,
         .sidebar a.sidebar-main-link:hover > .fab,
+        .sidebar a.sidebar-main-link:focus > .fas,
+        .sidebar a.sidebar-main-link:active > .fas,
         .sidebar a.sidebar-main-link.active > .fas,
         .sidebar a.sidebar-main-link.active > .far,
         .sidebar a.sidebar-main-link.active > .fab {
-            color: #e5c76b;
+            color: #6495ED;
         }
 
         .sidebar .sidebar-footer-main-links {
@@ -605,6 +616,18 @@
 
         .sidebar.sidebar--ams {
             box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+        }
+
+        .sidebar.sidebar--ams .nav-link.submenu-toggle,
+        .sidebar.sidebar--ams .sidebar-sticky-inner > ul.nav > .nav-item > a.nav-link,
+        .sidebar.sidebar--ams .nav-link.submenu-toggle:hover,
+        .sidebar.sidebar--ams .nav-link.submenu-toggle:focus,
+        .sidebar.sidebar--ams .nav-link.submenu-toggle:active,
+        .sidebar.sidebar--ams .sidebar-sticky-inner > ul.nav > .nav-item > a.nav-link:hover,
+        .sidebar.sidebar--ams .sidebar-sticky-inner > ul.nav > .nav-item > a.nav-link:focus,
+        .sidebar.sidebar--ams .sidebar-sticky-inner > ul.nav > .nav-item > a.nav-link:active,
+        .sidebar.sidebar--ams .sidebar-sticky-inner > ul.nav > .nav-item > a.nav-link.active {
+            color: #0096FF !important;
         }
 
         .main-content {
