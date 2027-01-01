@@ -4,6 +4,9 @@ namespace PMS.Models
 {
     public class DashboardViewModel
     {
+        /// <summary>Git commit SHA from deploy-version.txt (CI), when present.</summary>
+        public string? DeployVersion { get; set; }
+
         public int TotalCustomers { get; set; }
         public int PendingCustomers { get; set; }
         public int PendingCustomerUpdateRequests { get; set; }

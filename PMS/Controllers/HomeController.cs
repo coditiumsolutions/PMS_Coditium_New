@@ -45,17 +45,36 @@ namespace PMS.Controllers
         private readonly PMSDbContext _context;
         private readonly IModulePermissionService _modulePermission;
         private readonly GroqAIService _groqService;
+        private readonly IWebHostEnvironment _env;
 
         public HomeController(
             ILogger<HomeController> logger,
             PMSDbContext context,
             IModulePermissionService modulePermission,
-            GroqAIService groqService)
+            GroqAIService groqService,
+            IWebHostEnvironment env)
         {
             _logger = logger;
             _context = context;
             _modulePermission = modulePermission;
             _groqService = groqService;
+            _env = env;
+        }
+
+        private static string? ReadDeployVersion(string contentRootPath)
+        {
+            try
+            {
+                var path = Path.Combine(contentRootPath, "deploy-version.txt");
+                if (!System.IO.File.Exists(path))
+                    return null;
+                var sha = System.IO.File.ReadAllText(path).Trim();
+                return string.IsNullOrWhiteSpace(sha) ? null : sha;
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         [AllowAnonymous]
@@ -418,6 +437,7 @@ namespace PMS.Controllers
 
                 var dashboardData = new DashboardViewModel
                 {
+                    DeployVersion = ReadDeployVersion(_env.ContentRootPath),
                     TotalCustomers = totalCustomers,
                     PendingCustomers = pendingCustomers,
                     PendingCustomerUpdateRequests = pendingCustomerUpdateRequests,
@@ -460,6 +480,7 @@ namespace PMS.Controllers
                 // If any database error occurs, return a minimal dashboard
                 var dashboardData = new DashboardViewModel
                 {
+                    DeployVersion = ReadDeployVersion(_env.ContentRootPath),
                     TotalCustomers = 0,
                     PendingCustomers = 0,
                     PendingCustomerUpdateRequests = 0,

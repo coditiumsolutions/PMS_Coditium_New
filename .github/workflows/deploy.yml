@@ -35,10 +35,17 @@ jobs:
           if (Test-Path $env:PUBLISH_PATH) { Remove-Item $env:PUBLISH_PATH -Recurse -Force }
           dotnet publish PMS/PMS.csproj -c Release -o "$env:PUBLISH_PATH"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Set-Content -Path (Join-Path $env:PUBLISH_PATH "deploy-version.txt") -Value "${{ github.sha }}" -NoNewline
         shell: powershell
 
       - name: Stop IIS App Pool
         run: |
+          if (-not (Test-Path $env:LIVE_PATH)) { New-Item -ItemType Directory -Path $env:LIVE_PATH -Force | Out-Null }
+          $offline = Join-Path $env:LIVE_PATH "app_offline.htm"
+          @"
+          <html><body><p>PMS is being updated. Please retry in a minute.</p></body></html>
+          "@ | Set-Content -Path $offline -Encoding UTF8
+          Start-Sleep -Seconds 3
           Import-Module WebAdministration
           $poolName = $env:APP_POOL_NAME
           if (-not (Get-Item "IIS:\AppPools\$poolName" -ErrorAction SilentlyContinue)) { Write-Error "App pool '$poolName' not found"; exit 1 }
@@ -73,19 +80,36 @@ jobs:
           # production settings, and logs/App_Data hold runtime data. No /MIR, so nothing is deleted.
           $robocopyArgs = @(
             "$env:PUBLISH_PATH", "$env:LIVE_PATH", "/E",
+            "/IS", "/IT",
             "/XF", "web.config", "appsettings.json", "appsettings.*.json",
             "/XD", "logs", "App_Data",
-            "/NP", "/NFL", "/NDL", "/R:3", "/W:5"
+            "/NP", "/NFL", "/NDL", "/R:5", "/W:10"
           )
           & robocopy @robocopyArgs
           if ($LASTEXITCODE -ge 8) { Write-Error "Robocopy failed with exit code $LASTEXITCODE"; exit 1 }
-          Write-Host "Deployment completed (robocopy exit code: $LASTEXITCODE)"
+          Write-Host "Robocopy completed (exit code: $LASTEXITCODE)"
+          foreach ($dll in @("PMS.dll", "PMS.Views.dll")) {
+            $src = Join-Path $env:PUBLISH_PATH $dll
+            if (Test-Path $src) {
+              Copy-Item -Path $src -Destination (Join-Path $env:LIVE_PATH $dll) -Force
+              Write-Host "Forced copy: $dll"
+            }
+          }
+          if (Test-Path "$env:PUBLISH_PATH\Views") {
+            & robocopy "$env:PUBLISH_PATH\Views" "$env:LIVE_PATH\Views" /E /IS /IT /R:5 /W:10 /NP
+            if ($LASTEXITCODE -ge 8) { Write-Error "Views robocopy failed with exit code $LASTEXITCODE"; exit 1 }
+          }
+          $marker = Join-Path $env:LIVE_PATH "deploy-version.txt"
+          Copy-Item -Path (Join-Path $env:PUBLISH_PATH "deploy-version.txt") -Destination $marker -Force
+          Write-Host "Live deploy marker: $(Get-Content $marker -Raw)"
           exit 0
         shell: powershell
 
       - name: Start IIS App Pool
         if: always()
         run: |
+          $offline = Join-Path $env:LIVE_PATH "app_offline.htm"
+          if (Test-Path $offline) { Remove-Item $offline -Force }
           Import-Module WebAdministration
           $poolName = $env:APP_POOL_NAME
           if ((Get-WebAppPoolState -Name $poolName).Value -ne 'Started') {
