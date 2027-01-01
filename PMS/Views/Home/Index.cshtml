@@ -4,6 +4,68 @@
 }
 
 <div class="pms-dashboard">
+    <!-- KPI cards: 2 rows × 4 -->
+    <div class="row g-3 mb-3">
+        <div class="col-6 col-lg-3">
+            <div class="pms-kpi-card">
+                <div class="pms-kpi-icon blue"><i class="bi bi-people-fill" aria-hidden="true"></i></div>
+                <div class="pms-kpi-value" data-format-number="@Model.TotalCustomers">@Model.TotalCustomers.ToString("N0")</div>
+                <div class="pms-kpi-label">Total Members</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="pms-kpi-card">
+                <div class="pms-kpi-icon indigo"><i class="bi bi-calendar2-check-fill" aria-hidden="true"></i></div>
+                <div class="pms-kpi-value" data-format-number="@Model.TotalPaymentPlans">@Model.TotalPaymentPlans.ToString("N0")</div>
+                <div class="pms-kpi-label">Payment Plans</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="pms-kpi-card">
+                <div class="pms-kpi-icon slate"><i class="bi bi-list-check" aria-hidden="true"></i></div>
+                <div class="pms-kpi-value" data-format-number="@Model.TotalSchedules">@Model.TotalSchedules.ToString("N0")</div>
+                <div class="pms-kpi-label">Payment Schedules</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="pms-kpi-card">
+                <div class="pms-kpi-icon green"><i class="bi bi-cash-stack" aria-hidden="true"></i></div>
+                <div class="pms-kpi-value"><span data-format-number="@Model.TotalPayments">@Model.TotalPayments.ToString("N0")</span> <small class="text-muted fs-6 fw-semibold">PKR</small></div>
+                <div class="pms-kpi-label">Total Collected</div>
+            </div>
+        </div>
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="pms-kpi-card">
+                <div class="pms-kpi-icon blue"><i class="bi bi-building" aria-hidden="true"></i></div>
+                <div class="pms-kpi-value" data-format-number="@Model.TotalProperties">@Model.TotalProperties.ToString("N0")</div>
+                <div class="pms-kpi-label">Total Properties</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="pms-kpi-card">
+                <div class="pms-kpi-icon green"><i class="bi bi-house-check-fill" aria-hidden="true"></i></div>
+                <div class="pms-kpi-value" data-format-number="@Model.AllottedProperties">@Model.AllottedProperties.ToString("N0")</div>
+                <div class="pms-kpi-label">Allotted</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="pms-kpi-card">
+                <div class="pms-kpi-icon amber"><i class="bi bi-house-dash-fill" aria-hidden="true"></i></div>
+                <div class="pms-kpi-value" data-format-number="@Model.NotAllottedProperties">@Model.NotAllottedProperties.ToString("N0")</div>
+                <div class="pms-kpi-label">Not Allotted</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="pms-kpi-card">
+                <div class="pms-kpi-icon red"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i></div>
+                <div class="pms-kpi-value"><span data-format-number="@Model.TotalOutstanding">@Model.TotalOutstanding.ToString("N0")</span> <small class="text-muted fs-6 fw-semibold">PKR</small></div>
+                <div class="pms-kpi-label">Outstanding Balance</div>
+            </div>
+        </div>
+    </div>
+
     <!-- Charts -->
     <div class="row g-3 mb-4">
         <div class="col-lg-6">

@@ -161,6 +161,7 @@ namespace PMS.Controllers
             var dueThisWeek = 0;
             var upcoming = 0;
             var paid = 0;
+            decimal totalOutstanding = 0m;
             try
             {
                 // Don't include Payments to avoid querying the Payments table
@@ -219,6 +220,12 @@ namespace PMS.Controllers
                     (!paymentTotals.ContainsKey(s.ScheduleID) || paymentTotals[s.ScheduleID] < s.Amount));
                 paid = schedules.Count(s => paymentTotals.ContainsKey(s.ScheduleID) && 
                     paymentTotals[s.ScheduleID] >= s.Amount);
+
+                totalOutstanding = schedules.Sum(s =>
+                {
+                    var paidAmount = paymentTotals.TryGetValue(s.ScheduleID, out var total) ? total : 0m;
+                    return Math.Max(0m, s.Amount - paidAmount);
+                });
             }
             catch
             {
@@ -348,6 +355,8 @@ namespace PMS.Controllers
             int totalProperties = 0;
             int availableProperties = 0;
             int allottedProperties = 0;
+            int totalPaymentPlans = 0;
+            int totalSchedules = 0;
             List<Customer> recentCustomers = new List<Customer>();
             
             try
@@ -361,6 +370,8 @@ namespace PMS.Controllers
                 totalProperties = await _context.Properties.AsNoTracking().CountAsync();
                 availableProperties = await _context.Properties.AsNoTracking().CountAsync(p => p.Status == "Available");
                 allottedProperties = await _context.Properties.AsNoTracking().CountAsync(p => p.Status == "Allotted");
+                totalPaymentPlans = await _context.PaymentPlans.AsNoTracking().CountAsync();
+                totalSchedules = await _context.PaymentSchedules.AsNoTracking().CountAsync();
                 recentCustomers = await _context.Customers
                     .AsNoTracking()
                     .OrderByDescending(c => c.CreatedAt)
@@ -420,6 +431,10 @@ namespace PMS.Controllers
                     TotalProperties = totalProperties,
                     AvailableProperties = availableProperties,
                     AllottedProperties = allottedProperties,
+                    NotAllottedProperties = Math.Max(0, totalProperties - allottedProperties),
+                    TotalPaymentPlans = totalPaymentPlans,
+                    TotalSchedules = totalSchedules,
+                    TotalOutstanding = totalOutstanding,
                     TotalPayments = totalPayments,
                     RecentCustomers = recentCustomers,
                     RecentPayments = recentPayments,
@@ -458,6 +473,10 @@ namespace PMS.Controllers
                     TotalProperties = 0,
                     AvailableProperties = 0,
                     AllottedProperties = 0,
+                    NotAllottedProperties = 0,
+                    TotalPaymentPlans = 0,
+                    TotalSchedules = 0,
+                    TotalOutstanding = 0m,
                     TotalPayments = 0,
                     RecentCustomers = new List<Customer>(),
                     RecentPayments = new List<Payment>(),

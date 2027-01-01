@@ -17,6 +17,10 @@ namespace PMS.Models
         public int TotalProperties { get; set; }
         public int AvailableProperties { get; set; }
         public int AllottedProperties { get; set; }
+        public int NotAllottedProperties { get; set; }
+        public int TotalPaymentPlans { get; set; }
+        public int TotalSchedules { get; set; }
+        public decimal TotalOutstanding { get; set; }
         public decimal TotalPayments { get; set; }
         public List<Customer> RecentCustomers { get; set; } = new List<Customer>();
         public List<Payment> RecentPayments { get; set; } = new List<Payment>();
